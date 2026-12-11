@@ -1,0 +1,64 @@
+{
+  "type": "column",
+  "fill": true,
+  "gap": 8,
+  "padding": 10,
+  "children": [
+    {
+      "type": "row",
+      "gap": 8,
+      "align": "center",
+      "visible": "=config.show_header != false",
+      "children": [
+        {
+          "type": "icon",
+          "icon": "mdi:weather-pouring",
+          "size": 18,
+          "color": "skin.accent"
+        },
+        {
+          "type": "text",
+          "text": "=config.title || card.name || 'RainViewer Radar'",
+          "weight": "medium",
+          "max_lines": 1
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "flex": 1,
+      "fill": true,
+      "radius": "=config.radius ?? 12",
+      "clip": true,
+      "children": [
+        {
+          "type": "image",
+          "src": "=entity.attributes.entity_picture",
+          "fit": "contain",
+          "radius": "=config.radius ?? 12",
+          "visible": "=entity.attributes.entity_picture != null"
+        },
+        {
+          "type": "column",
+          "fill": true,
+          "justify": "center",
+          "align": "center",
+          "visible": "=entity.attributes.entity_picture == null",
+          "children": [
+            {
+              "type": "icon",
+              "icon": "mdi:radar",
+              "size": 32,
+              "color": "skin.muted"
+            },
+            {
+              "type": "text",
+              "text": "Waiting for radar image...",
+              "color": "skin.muted"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
